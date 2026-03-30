@@ -1,0 +1,34 @@
+{
+  "name": "inventory_management",
+  "version": "1.0.0",
+  "description": "Enterprise Hardware Inventory Management System with SaaS Dashboard and Barcode Scanner.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js"
+  },
+  "keywords": [
+    "inventory",
+    "hardware",
+    "management",
+    "barcode",
+    "scanner",
+    "postgres",
+    "node"
+  ],
+  "author": "BlauPlug",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "nodemon": "^3.1.13"
+  },
+  "dependencies": {
+    "axios": "^1.13.6",
+    "cors": "^2.8.6",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.1",
+    "pg": "^8.18.0"
+  }
+}
