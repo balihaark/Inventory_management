@@ -1,7 +1,7 @@
 {
     "client_id": "0cde56fa-1ae9-4e58-a23f-1df78dffe979",
     "authorization_user_agent": "DEFAULT",
-    "redirect_uri": "msauth://com.blauplug.inventory/uAjnB1SZZB2oraYMvM%2BT71AFJTw%3D",
+    "redirect_uri": "msauth://com.blauplug.inventory/mpHAasJJnG1b9iVHoZCqMkVqzx8%3D",
     "authorities": [
         {
             "type": "AAD",

@@ -17,34 +17,44 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  late final auth_config.Config config;
-  late final AadOAuth oauth;
+  auth_config.Config? config;
+  AadOAuth? oauth;
+  String? _initError;
   bool _isLoading = false;
 
   @override
   void initState() {
     super.initState();
-    config = auth_config.Config(
-      tenant: 'common', 
-      clientId: '0cde56fa-1ae9-4e58-a23f-1df78dffe979', 
-      scope: 'openid profile offline_access User.Read',
-      redirectUri: kIsWeb 
-          ? 'http://localhost:5173/' 
-          : 'msauth://com.blauplug.inventory/uAjnB1SZZB2oraYMvM%2BT71AFJTw%3D', 
-      navigatorKey: navigatorKey,
-      webUseRedirect: false, 
-    );
-    oauth = AadOAuth(config);
+    try {
+      config = auth_config.Config(
+        tenant: 'common',
+        clientId: '0cde56fa-1ae9-4e58-a23f-1df78dffe979',
+        scope: 'openid profile offline_access User.Read',
+        redirectUri: kIsWeb
+            ? 'http://localhost:5173/'
+          : 'msauth://com.blauplug.inventory/mpHAasJJnG1b9iVHoZCqMkVqzx8%3D',
+        navigatorKey: navigatorKey,
+        webUseRedirect: false,
+      );
+      oauth = AadOAuth(config!);
+    } catch (e) {
+      _initError = 'Authentication setup failed. Please reinstall the app.\n$e';
+    }
   }
 
   Future<void> _handleMicrosoftSignIn() async {
+    if (oauth == null) {
+      _showError(_initError ?? 'Authentication setup is not available.');
+      return;
+    }
+
     setState(() {
       _isLoading = true;
     });
 
     try {
-      await oauth.login();
-      final String? accessToken = await oauth.getAccessToken();
+      await oauth!.login();
+      final String? accessToken = await oauth!.getAccessToken();
 
       if (accessToken != null) {
         await _authenticateWithBackend(accessToken);
@@ -87,12 +97,12 @@ class _LoginScreenState extends State<LoginScreen> {
         final errorMsg = data['message'] ?? 'Authentication failed';
         print('❌ Auth Failed: $errorMsg');
         _showError(errorMsg);
-        await oauth.logout();
+        await oauth?.logout();
       }
     } catch (e) {
       print('❌ Network/CORS Error: $e');
       _showError('Error connecting to backend: $e');
-      await oauth.logout();
+      await oauth?.logout();
     }
   }
 
@@ -237,11 +247,23 @@ class _LoginScreenState extends State<LoginScreen> {
                     valueColor: AlwaysStoppedAnimation<Color>(Color(0xFF5EAA5F)),
                   )
                 else ...[
+                  if (_initError != null) ...[
+                    Text(
+                      _initError!,
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.redAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                   _buildLoginButton(
                     context: context,
                     iconWidget: const Icon(Icons.window, color: Color(0xFF00A4EF), size: 24),
                     label: 'Sign in with Microsoft',
-                    onPressed: _handleMicrosoftSignIn,
+                    onPressed: _initError == null ? _handleMicrosoftSignIn : () {},
                     isPrimary: true,
                   ),
                   
@@ -343,11 +365,23 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                   )
                 else ...[
+                  if (_initError != null) ...[
+                    Text(
+                      _initError!,
+                      textAlign: TextAlign.center,
+                      style: GoogleFonts.inter(
+                        fontSize: 13,
+                        fontWeight: FontWeight.w500,
+                        color: Colors.redAccent,
+                      ),
+                    ),
+                    const SizedBox(height: 16),
+                  ],
                   _buildLoginButton(
                     context: context,
                     iconWidget: const Icon(Icons.window, color: Color(0xFF00A4EF), size: 24),
                     label: 'Sign in with Microsoft',
-                    onPressed: _handleMicrosoftSignIn,
+                    onPressed: _initError == null ? _handleMicrosoftSignIn : () {},
                     isPrimary: true,
                   ),
                   if (kDebugMode) ...[

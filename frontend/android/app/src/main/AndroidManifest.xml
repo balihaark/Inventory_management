@@ -41,7 +41,7 @@
                 <data
                     android:scheme="msauth"
                     android:host="com.blauplug.inventory"
-                    android:path="/uAjnB1SZZB2oraYMvM+T71AFJTw=" />
+                    android:path="/mpHAasJJnG1b9iVHoZCqMkVqzx8=" />
             </intent-filter>
         </activity>
     </application>

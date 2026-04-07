@@ -1,4 +1,4 @@
-# Warehouse Tracking SaaS Platform
+# Blauplug - Inventory Mnagement System (Warehouse Tracking)
 
 This repository houses a modern, production-grade Hardware Inventory Management system. It features a scalable Node.js/PostgreSQL backend and a beautiful, Glassmorphism-styled Flutter frontend designed to imitate top-tier SaaS dashboards like Blinkit and Linear.
 
